@@ -1,0 +1,26 @@
+{
+  "target": "is_canceled",
+  "categorical_cols": [
+    "hotel",
+    "meal",
+    "country",
+    "market_segment",
+    "distribution_channel",
+    "reserved_room_type",
+    "deposit_type",
+    "agent",
+    "customer_type"
+  ],
+  "suspected_leakage": [
+    "required_car_parking_spaces",
+    "booking_changes",
+    "days_in_waiting_list",
+    "country"
+  ],
+  "dropped_definite_leakage": [
+    "reservation_status",
+    "reservation_status_date",
+    "assigned_room_type"
+  ],
+  "suspected_leakage_dropped_in_preprocessing": false
+}
