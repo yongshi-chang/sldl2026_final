@@ -93,8 +93,6 @@ shap/
 |---|---|---|
 | `metrics` | `metrics[ver][key]["testing_auc"]` | 4 個指標：`training_auc`、`testing_auc`、`testing_f1`、`testing_accuracy` |
 | `search_results` | `search_results[key]` | 調參的完整結果（`RandomizedSearchCV`），例如 `.best_params_`、`.cv_results_` |
-| `best_params` | `best_params[key]` | 選出的超參數（dict） |
-| `compare` | `compare.loc[(key, ver)]` | 兩個版本的指標對照表（DataFrame），存成 `metrics.csv` |
 
 **`shap.ipynb`**
 
@@ -103,11 +101,6 @@ shap/
 | `shap_res` | `shap_res[ver][key]["values"]` | SHAP 值矩陣（DataFrame，測試集筆數 × 特徵數） |
 |  | `shap_res[ver][key]["base_value"]` | 基準值（一個數字，log-odds） |
 | `importance` | `importance[ver][key]` | 重要性排名表：`rank`、`feature`、`mean_abs_shap`、`share`、`is_suspected_leakage` |
-| `interaction` | `interaction[ver][key].loc["age", "relationship"]` | 交互作用強度矩陣（特徵 × 特徵） |
-| `leak_compare` | `leak_compare[ver]` | Hotel full vs. noleak 的重要性對照表 |
-| `cases` | `cases[key]["highest"]` | Waterfall 案例在測試集的位置（第幾列） |
-| `case_tables` | `case_tables[key]` | 4 個案例的實際答案、預測機率、特徵值 |
-| `summary` | `summary` | 摘要表（DataFrame），存成 `summary.csv` |
 
 ---
 
@@ -122,13 +115,16 @@ shap/
 - **對應程式**：`shap.ipynb` §3.2–3.3
 - **用途**：看**哪些特徵最重要**（不分正負方向）。Hotel full 的 4 個疑似洩漏欄位標成橘色。
 
-**Adult**
-
-<img src="outputs/tuned/adult/01_importance.png" width="520">
-
-**Hotel full**
-
-<img src="outputs/tuned/hotel_full/01_importance.png" width="520">
+<table>
+  <tr>
+    <th>Adult</th>
+    <th>Hotel full</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="outputs/tuned/adult/01_importance.png" width="400"></td>
+    <td valign="top"><img src="outputs/tuned/hotel_full/01_importance.png" width="400"></td>
+  </tr>
+</table>
 
 ### 02 Beeswarm 圖 `02_beeswarm.png`
 
@@ -136,21 +132,16 @@ shap/
 - **對應程式**：`shap.ipynb` §3.4
 - **用途**：看特徵**影響的方向**，以及對不同人的影響差多少。例如 `age` 這一列深藍點在右邊，代表年紀越大越傾向預測高收入。
 
-**Adult**
-
-<img src="outputs/tuned/adult/02_beeswarm.png" width="600">
-
-**Hotel full**
-
-<img src="outputs/tuned/hotel_full/02_beeswarm.png" width="650">
-
-### 03 Hotel 重要性轉移圖 `{版本}/03_hotel_leakage_shift.png`
-
-- **怎麼產生**：同一個特徵在 hotel_full（灰）和 hotel_noleak（藍）的 mean |SHAP| 並排比較。
-- **對應程式**：`shap.ipynb` §3.5–3.6（數字在 `hotel_leakage_comparison.csv`）
-- **用途**：看拿掉疑似洩漏欄位之後，其他特徵的重要性有沒有「接手」。
-
-<img src="outputs/tuned/03_hotel_leakage_shift.png" width="520">
+<table>
+  <tr>
+    <th>Adult</th>
+    <th>Hotel full</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="outputs/tuned/adult/02_beeswarm.png" width="400"></td>
+    <td valign="top"><img src="outputs/tuned/hotel_full/02_beeswarm.png" width="400"></td>
+  </tr>
+</table>
 
 ### 03 Dependence plot `03_dependence_{序號}_{特徵}.png`
 
@@ -158,9 +149,18 @@ shap/
 - **對應程式**：`shap.ipynb` §4.1–4.3
 - **用途**：看**特徵值不同時，影響怎麼變化**（角色同 EBM 的形狀函數）。同一個值的點上下散開，代表有交互作用。
 
-範例：Adult 最重要的特徵 `marital_status`
+範例：各資料集最重要的特徵（Adult 的 `marital_status`、Hotel full 的 `country`）
 
-<img src="outputs/tuned/adult/03_dependence_01_marital_status.png" width="480">
+<table>
+  <tr>
+    <th>Adult — marital_status</th>
+    <th>Hotel full — country</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="outputs/tuned/adult/03_dependence_01_marital_status.png" width="400"></td>
+    <td valign="top"><img src="outputs/tuned/hotel_full/03_dependence_01_country.png" width="400"></td>
+  </tr>
+</table>
 
 ### 04 Waterfall 圖 `04_waterfall_{序號}_{案例}.png`
 
@@ -175,9 +175,26 @@ shap/
 | 3 | `uncertain` | 預測機率最接近 0.5 |
 | 4 | `wrong` | 預測錯誤、而且錯得最有把握 |
 
-範例：Adult 預測機率最高的人
+範例：各資料集預測機率最高的人
 
-<img src="outputs/tuned/adult/04_waterfall_1_highest.png" width="560">
+<table>
+  <tr>
+    <th>Adult — highest</th>
+    <th>Hotel full — highest</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="outputs/tuned/adult/04_waterfall_1_highest.png" width="400"></td>
+    <td valign="top"><img src="outputs/tuned/hotel_full/04_waterfall_1_highest.png" width="400"></td>
+  </tr>
+</table>
+
+### Hotel 重要性轉移圖 `hotel_leakage_shift.png`
+
+- **怎麼產生**：同一個特徵在 hotel_full（灰）和 hotel_noleak（藍）的 mean |SHAP| 並排比較。
+- **對應程式**：`shap.ipynb` §3.5–3.6（數字在 `hotel_leakage_comparison.csv`）
+- **用途**：看拿掉疑似洩漏欄位之後，其他特徵的重要性有沒有接手。
+
+<img src="outputs/tuned/03_hotel_leakage_shift.png" width="400">
 
 ### 表格與其他檔案
 
