@@ -1,0 +1,13 @@
+rank,feature,mean_abs_shap,share,is_suspected_leakage
+1,marital_status,0.94573754,0.19668862,False
+2,age,0.75970334,0.15799838,False
+3,capital_gain,0.63175833,0.13138917,False
+4,relationship,0.5422053,0.112764485,False
+5,education_num,0.51959795,0.10806276,False
+6,occupation,0.46921813,0.097585075,False
+7,hours_per_week,0.36518595,0.07594911,False
+8,capital_loss,0.18885405,0.039276693,False
+9,sex,0.14335857,0.029814826,False
+10,workclass,0.12409312,0.025808118,False
+11,race,0.075039364,0.015606222,False
+12,native_country,0.043546267,0.009056482,False

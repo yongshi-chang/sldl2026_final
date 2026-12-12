@@ -1,0 +1,5 @@
+case,test_index,actual,p_default,p_tuned,hotel,lead_time,stays_in_weekend_nights,stays_in_week_nights,adults,children,babies,meal,country,market_segment,distribution_channel,is_repeated_guest,previous_cancellations,previous_bookings_not_canceled,reserved_room_type,booking_changes,deposit_type,agent,days_in_waiting_list,customer_type,adr,required_car_parking_spaces,total_of_special_requests,has_company,arrival_month,arrival_weekday
+highest,52779,canceled,0.99999416,0.99992776,City Hotel,365,1,1,2,0,0,BB,PRT,Groups,TA/TO,0,1,0,A,0,Non Refund,1,0,Transient,62.8,0,0,0,10,5
+lowest,13351,not canceled,3.1571082e-05,5.6447363e-05,Resort Hotel,68,2,3,2,0,0,BB,CN,Online TA,TA/TO,0,0,0,A,0,No Deposit,241,0,Transient,69.91,1,1,0,9,3
+uncertain,39395,canceled,0.4815617,0.4999858,City Hotel,6,1,1,2,0,0,SC,Other,Online TA,TA/TO,0,0,0,A,0,No Deposit,9,0,Transient,104.0,0,0,0,4,5
+wrong,50243,canceled,0.0017598649,0.0011977719,City Hotel,22,0,1,2,0,0,BB,Other,Offline TA/TO,TA/TO,0,0,0,A,0,No Deposit,28,0,Transient,99.0,0,0,0,6,1

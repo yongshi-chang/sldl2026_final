@@ -1,0 +1,5 @@
+case,test_index,actual,p_default,p_tuned,age,workclass,education_num,marital_status,occupation,relationship,race,sex,capital_gain,capital_loss,hours_per_week,native_country
+highest,8861,>50K,0.9999918,0.99908507,44,Federal-gov,13,Married-civ-spouse,Prof-specialty,Husband,Asian-Pac-Islander,Male,15024,0,40,Philippines
+lowest,10615,<=50K,6.6396965e-06,0.00010982649,19,Private,6,Never-married,Handlers-cleaners,Own-child,White,Male,594,0,35,United-States
+uncertain,42601,<=50K,0.52546364,0.49986842,45,Private,10,Married-civ-spouse,Adm-clerical,Husband,White,Male,0,0,40,United-States
+wrong,48495,>50K,4.6327095e-05,0.0015427081,22,Local-gov,3,Never-married,Handlers-cleaners,Other-relative,White,Male,0,0,40,Other
