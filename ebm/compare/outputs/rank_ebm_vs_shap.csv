@@ -1,0 +1,31 @@
+dataset,rank,EBM main term,EBM imp,XGBoost feature,mean|SHAP|
+Adult,1,marital_status,1.198,marital_status,0.946
+Adult,2,age,0.904,age,0.76
+Adult,3,capital_gain,0.746,capital_gain,0.632
+Adult,4,education_num,0.505,relationship,0.542
+Adult,5,occupation,0.415,education_num,0.52
+Adult,6,sex,0.332,occupation,0.469
+Adult,7,relationship,0.3,hours_per_week,0.365
+Adult,8,hours_per_week,0.298,capital_loss,0.189
+Adult,9,capital_loss,0.207,sex,0.143
+Adult,10,workclass,0.111,workclass,0.124
+Hotel (all features),1,required_car_parking_spaces,1.549,agent,0.929
+Hotel (all features),2,agent,0.894,country,0.929
+Hotel (all features),3,country,0.803,required_car_parking_spaces,0.723
+Hotel (all features),4,lead_time,0.793,lead_time,0.542
+Hotel (all features),5,total_of_special_requests,0.681,total_of_special_requests,0.503
+Hotel (all features),6,customer_type,0.301,customer_type,0.259
+Hotel (all features),7,booking_changes,0.24,adr,0.202
+Hotel (all features),8,adr,0.213,booking_changes,0.198
+Hotel (all features),9,previous_bookings_not_canceled,0.192,market_segment,0.146
+Hotel (all features),10,hotel,0.171,arrival_month,0.13
+Hotel (exclude leakage),1,agent,0.67,agent,0.594
+Hotel (exclude leakage),2,total_of_special_requests,0.653,total_of_special_requests,0.559
+Hotel (exclude leakage),3,lead_time,0.636,lead_time,0.535
+Hotel (exclude leakage),4,customer_type,0.264,customer_type,0.229
+Hotel (exclude leakage),5,previous_bookings_not_canceled,0.198,adr,0.185
+Hotel (exclude leakage),6,hotel,0.189,previous_cancellations,0.149
+Hotel (exclude leakage),7,market_segment,0.188,previous_bookings_not_canceled,0.111
+Hotel (exclude leakage),8,adr,0.165,deposit_type,0.109
+Hotel (exclude leakage),9,previous_cancellations,0.158,market_segment,0.098
+Hotel (exclude leakage),10,has_company,0.107,arrival_month,0.097

@@ -1,0 +1,14 @@
+,Adult,Hotel (all features),Hotel (exclude leakage)
+n_train,39073,69780,69780
+n_features,12,26,22
+positive_rate,0.239,0.275,0.275
+AUC Logistic Regression,0.9046,0.8553,0.7875
+"AUC EBM (GAM, main effects)",0.9295,0.8791,0.8123
+"AUC EBM (GA2M, + interactions)",0.9312,0.9055,0.8298
+AUC XGBoost,0.9284,0.9099,0.8358
+AUC gap XGB - EBM(GA2M),-0.0028,0.0044,0.006
+AUC gain GA2M - GAM,0.0017,0.0264,0.0175
+EBM GA2M fit_sec,304.8003,338.8193,257.088
+XGBoost fit_sec,0.2502,0.2703,0.4147
+n_interactions,36,78,66
+top-5 EBM terms,"marital_status, age, capital_gain, education_num, occupation","required_car_parking_spaces, agent, country, lead_time, country & agent","agent, total_of_special_requests, lead_time, customer_type, previous_bookings_not_canceled"

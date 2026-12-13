@@ -1,0 +1,13 @@
+dataset,model,AUC,PR-AUC,F1,Accuracy,fit_sec
+Adult,Logistic Regression,0.9046,0.7658,0.6629,0.8545,0.1207
+Adult,"EBM (GAM, main effects)",0.9295,0.8336,0.7129,0.8757,294.9294
+Adult,"EBM (GA2M, + interactions)",0.9312,0.837,0.7145,0.876,304.8003
+Adult,XGBoost,0.9284,0.8328,0.7183,0.8756,0.2502
+Hotel (all features),Logistic Regression,0.8553,0.6822,0.5813,0.7981,0.3408
+Hotel (all features),"EBM (GAM, main effects)",0.8791,0.7327,0.6453,0.8221,200.4616
+Hotel (all features),"EBM (GA2M, + interactions)",0.9055,0.7829,0.6907,0.8392,338.8193
+Hotel (all features),XGBoost,0.9099,0.7924,0.7018,0.8442,0.2703
+Hotel (exclude leakage),Logistic Regression,0.7875,0.6354,0.5288,0.7926,0.3266
+Hotel (exclude leakage),"EBM (GAM, main effects)",0.8123,0.6704,0.5656,0.8034,189.9309
+Hotel (exclude leakage),"EBM (GA2M, + interactions)",0.8298,0.6915,0.5856,0.8072,257.088
+Hotel (exclude leakage),XGBoost,0.8358,0.7014,0.6007,0.8102,0.4147

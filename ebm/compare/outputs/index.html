@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBM 兩資料集結果摘要</title>
+<meta name="claude:search" content="A results summary page for a class project comparing Explainable Boosting Machines with logistic regression and XGBoost on the Adult Income and Hotel Booking datasets. Readers scan accuracy tables, shape-function charts, a data-leakage finding and a side-by-side comparison to choose which dataset to demo. Black-on-white report layout with large figures, also known as a model evaluation write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--plane:light-dark(#d8d8d4,#2a2a28);--acc:#ffe600;--line:light-dark(#ccc,#444)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+header,section{padding:40px max(16px,calc((100% - 1160px)/2))}
+header{padding-top:28px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.1;font-weight:700;margin:6px 0 14px;max-width:22em}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px}
+h3{font-size:19px;margin:28px 0 8px}
+p,li{max-width:70ch}
+.note{color:var(--mute);font-size:14px}
+nav{display:flex;gap:18px;overflow-x:auto;padding:10px max(16px,calc((100% - 1160px)/2));border-block:1px solid var(--line);font-size:15px;background:var(--bg)}
+nav a{color:var(--ink);flex:none;text-decoration:none;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:18px 0 22px}
+.fig{background:var(--plane);padding:14px 16px}
+.fig b{display:block;font-size:34px;line-height:1.1;font-weight:500}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.hi{background:var(--acc);color:#111}.fig.hi span{color:#333}
+img{display:block;width:100%;height:auto;background:#fff;margin:14px 0}
+.plane{background:var(--plane)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+mark{background:var(--acc);color:#111;padding:0 3px}
+.rec{border-left:6px solid var(--acc);padding:6px 0 6px 16px;margin:18px 0}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<p class="note">統計學習與深度學習期末專案 · 可解釋性組 · EBM 部分 · 資料：repo 的 <code>data/processed</code>，預設參數、未調參</p>
+<h1>EBM 和 XGBoost 打平；Hotel 的洩漏故事最適合 demo</h1>
+<div class="figs">
+<div class="fig"><b>0.931</b><span>Adult：EBM AUC（XGBoost 0.928）</span></div>
+<div class="fig"><b>0.906</b><span>Hotel：EBM AUC（XGBoost 0.910）</span></div>
+<div class="fig hi"><b>−0.076</b><span>Hotel 排除 4 個洩漏欄位後 EBM 的 AUC 降幅</span></div>
+<div class="fig"><b>~5 分鐘</b><span>EBM 每次訓練時間（XGBoost &lt; 1 秒）</span></div>
+</div>
+<img src="auc_ladder.png" alt="四種模型在 Adult、Hotel 全部特徵、Hotel 排除洩漏三種設定下的測試 AUC 長條圖">
+<div class="rec"><strong>初步建議（待組內討論）：Hotel 用來 demo，Adult 用來教學。</strong>Hotel 能在 3 分鐘內示範「玻璃箱模型一眼看出資料洩漏」；Adult 的形狀函數最直觀，適合講 EBM 原理。demo 時 EBM 不能現場訓練，要先存好模型。還需要跟 SHAP 組確認兩邊用哪個資料集。</div>
+</header>
+
+<nav aria-label="章節"><a href="#acc">準確度</a><a href="#adult">Adult</a><a href="#hotel">Hotel</a><a href="#compare">比較</a><a href="#notes">注意事項</a></nav>
+
+<section id="acc">
+<h2>準確度：可解釋模型不一定比較不準</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>資料集</th><th class="n">Logistic Reg.</th><th class="n">EBM GAM</th><th class="n">EBM GA²M</th><th class="n">XGBoost</th><th class="n">GA²M − GAM</th></tr></thead>
+<tbody>
+<tr><td>Adult</td><td class="n">0.905</td><td class="n">0.930</td><td class="n"><mark>0.931</mark></td><td class="n">0.928</td><td class="n">+0.002</td></tr>
+<tr><td>Hotel（全部特徵）</td><td class="n">0.855</td><td class="n">0.879</td><td class="n">0.906</td><td class="n"><mark>0.910</mark></td><td class="n">+0.026</td></tr>
+<tr><td>Hotel（排除疑似洩漏）</td><td class="n">0.788</td><td class="n">0.812</td><td class="n">0.830</td><td class="n"><mark>0.836</mark></td><td class="n">+0.018</td></tr>
+</tbody></table>
+</div>
+<p class="note">數字是 test AUC。GAM = 只有主效果；GA²M = 加上兩兩交互作用（EBM 預設）。完整指標見 <code>metrics_all.csv</code>。</p>
+<ul>
+<li><strong>Adult</strong>：EBM 甚至略勝 XGBoost；交互作用幾乎沒加分，主效果就夠了。</li>
+<li><strong>Hotel</strong>：交互作用多了 0.02–0.03 AUC，是「為什麼需要 GA²M」的好例子。</li>
+<li>排除洩漏欄位後，所有模型都掉 0.07–0.08 AUC，掉幅幾乎一樣。</li>
+</ul>
+</section>
+
+<section id="adult" class="plane">
+<h2>Adult：形狀函數直觀，適合教學</h2>
+<p>最重要的特徵依序是 marital_status、age、capital_gain、education_num、occupation。和 XGBoost＋SHAP 的前 3 名完全相同。</p>
+<img src="adult_shapes.png" alt="Adult 前 9 個特徵的形狀函數">
+<ul>
+<li><strong>符合常識</strong>：年齡上升到 50 歲左右持平；教育程度單調上升；工時超過 40 小時後轉為正向。</li>
+<li><strong>限制的好例子</strong>：只有 8% 的人有資本利得（121 種數值），所以 <code>capital_gain</code>、<code>capital_loss</code> 的曲線鋸齒狀很嚴重，代表稀疏區段被各自擬合。</li>
+<li><strong>可以直接審查敏感屬性</strong>：<code>sex</code> 的分數是 Female −0.5、Male +0.25（log-odds），可以帶到公平性討論。</li>
+<li><strong>交互作用很弱</strong>：最強的兩個是 age × education_num、marital_status × hours_per_week，幅度都小。</li>
+</ul>
+<h3>單筆預測：截距加上各項分數，就等於模型輸出</h3>
+<img src="adult_local.png" alt="Adult 三筆測試資料的局部解釋">
+</section>
+
+<section id="hotel">
+<h2>Hotel：EBM 讓資料洩漏一眼可見</h2>
+<p>用全部特徵訓練時，最重要的特徵是 <code>required_car_parking_spaces</code>，重要性比第二名高將近一倍。</p>
+<img src="hotel_leakage_shapes.png" alt="Hotel 四個疑似洩漏欄位的形狀函數">
+<ul>
+<li><strong>停車位 &gt; 0</strong>：分數掉到大約 −10 log-odds。原始資料中有停車需求的 5,812 筆訂房，取消數是 <mark>0</mark>，很可能是到店時才登記。</li>
+<li><strong>country = PRT</strong>：+1.3 log-odds。PRT 的取消率 35.6%，其他國家 23.8%。</li>
+<li>排除這 4 個欄位重新訓練後，EBM 的 AUC 從 0.906 降到 0.830。</li>
+</ul>
+<h3>排除洩漏後：方向直觀，也有反直覺的發現</h3>
+<img src="hotel_shapes_clean.png" alt="Hotel 排除洩漏後前 9 個特徵的形狀函數">
+<ul>
+<li><strong>符合直覺</strong>：特殊需求越多越不會取消；提前越久訂越容易取消。和 XGBoost＋SHAP 的前 4 名完全相同。</li>
+<li><strong>previous_cancellations = 1</strong>：大約 +4 log-odds。這群人的取消率是 74.7%，無取消紀錄者是 26.8%。</li>
+<li><strong>不退款反而更常取消</strong>：807 筆 Non Refund 訂房的取消率是 95%。這是這份資料著名的怪現象，可以說明「模型忠實學到資料的特性，不代表因果」。</li>
+</ul>
+<img src="hotel_local_clean.png" alt="Hotel 三筆測試資料的局部解釋">
+</section>
+
+<section id="compare" class="plane">
+<h2>兩個資料集怎麼選</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>Adult</th><th>Hotel</th></tr></thead>
+<tbody>
+<tr><td>規模</td><td>39k 筆 × 12 特徵</td><td>70k 筆 × 26 特徵（排除洩漏後 22）</td></tr>
+<tr><td>EBM vs XGBoost</td><td>EBM 略勝</td><td>差距 0.004–0.006</td></tr>
+<tr><td>交互作用的價值</td><td>幾乎沒有</td><td>明顯</td></tr>
+<tr><td>好不好讀</td><td>人人都懂</td><td>要先解釋飯店業術語</td></tr>
+<tr><td>主要故事</td><td>直觀效果、敏感屬性、稀疏區段的鋸齒</td><td>抓洩漏、不退款悖論</td></tr>
+<tr><td>新鮮感</td><td>經典範例，講義和 InterpretML 都用它</td><td>較少人用</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="notes">
+<h2>注意事項</h2>
+<ul>
+<li>所有模型都是預設參數、沒有調參；F1、Accuracy 用 0.5 當門檻。</li>
+<li>Hotel 是隨機切分，分數可能偏樂觀。</li>
+<li>EBM 重要性和 mean|SHAP| 單位都是 log-odds，但計算方式不同，主要看排名。</li>
+<li>環境：Python 3.12、pandas 3.1.2（讀 .pkl 必須用 3.x）、scikit-learn 1.10.0、interpret 0.7.8、xgboost 3.4.1。在 Apple M2 上整份 notebook 約 25 分鐘跑完。</li>
+<li>程式：repo 根目錄的 <code>ebm_two_datasets.ipynb</code>；圖表和 CSV 在 <code>results/ebm/</code>。</li>
+</ul>
+</section>
+</body>
+</html>
