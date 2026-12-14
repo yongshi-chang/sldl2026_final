@@ -1,0 +1,35 @@
+Stage 1: 12 configs, outer_bags=4, 4 in parallel
+[search] learning_rate=0.03               val AUC = 0.9293  (60s)
+[search] interactions=0 (GAM)             val AUC = 0.9286  (104s)
+[search] default                          val AUC = 0.9292  (118s)
+[search] max_leaves=3                     val AUC = 0.9293  (16s)
+[search] interactions=5x                  val AUC = 0.9294  (130s)
+[search] min_samples_leaf=20              val AUC = 0.9294  (122s)
+[search] min_samples_leaf=50              val AUC = 0.9295  (134s)
+[search] learning_rate=0.005              val AUC = 0.9291  (315s)
+[search] max_bins=256                     val AUC = 0.9292  (128s)
+[search] smoothing_rounds=200             val AUC = 0.9292  (119s)
+[search] max_interaction_bins=32          val AUC = 0.9294  (117s)
+[search] greedy_ratio=0 (pure cyclic)     val AUC = 0.9286  (212s)
+                      config  val_auc  gain_vs_default    fit_sec
+         min_samples_leaf=50 0.929523         0.000340 134.158095
+     max_interaction_bins=32 0.929405         0.000222 116.903713
+         min_samples_leaf=20 0.929382         0.000198 122.292081
+             interactions=5x 0.929361         0.000178 130.283670
+                max_leaves=3 0.929344         0.000161  15.960014
+          learning_rate=0.03 0.929262         0.000079  60.183738
+        smoothing_rounds=200 0.929244         0.000061 118.655463
+                max_bins=256 0.929203         0.000020 127.646611
+                     default 0.929183         0.000000 117.806138
+         learning_rate=0.005 0.929072        -0.000111 315.074560
+        interactions=0 (GAM) 0.928645        -0.000538 104.195694
+greedy_ratio=0 (pure cyclic) 0.928634        -0.000550 212.003360
+
+Combined params: {}
+
+Stage 2: 1 final fits with outer_bags=14
+[final]  default                          test AUC = 0.9312  F1 = 0.7145  (148s)
+ config params  test_auc  test_f1  test_accuracy    fit_sec  n_terms
+default     {}  0.931248 0.714454       0.876036 147.745607       48
+
+Total time: 11.3 min

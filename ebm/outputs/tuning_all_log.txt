@@ -1,0 +1,166 @@
+
+===== adult: 39073 rows, 12 features, 40 CV fits to run =====
+[cv] adult         default                    fold 2  AUC 0.9290  (115s)
+[cv] adult         default                    fold 3  AUC 0.9274  (124s)
+[cv] adult         default                    fold 1  AUC 0.9327  (145s)
+[cv] adult         default                    fold 0  AUC 0.9310  (155s)
+[cv] adult         default                    fold 4  AUC 0.9254  (124s)
+[cv] adult         min_samples_leaf=20        fold 2  AUC 0.9291  (92s)
+[cv] adult         min_samples_leaf=20        fold 0  AUC 0.9311  (135s)
+[cv] adult         min_samples_leaf=20        fold 1  AUC 0.9326  (122s)
+[cv] adult         min_samples_leaf=20        fold 3  AUC 0.9274  (100s)
+[cv] adult         min_samples_leaf=20        fold 4  AUC 0.9255  (117s)
+[cv] adult         min_samples_leaf=50        fold 0  AUC 0.9309  (131s)
+[cv] adult         min_samples_leaf=50        fold 1  AUC 0.9325  (127s)
+[cv] adult         min_samples_leaf=50        fold 2  AUC 0.9287  (102s)
+[cv] adult         min_samples_leaf=50        fold 3  AUC 0.9271  (112s)
+[cv] adult         min_samples_leaf=50        fold 4  AUC 0.9250  (138s)
+[cv] adult         interactions=5x            fold 0  AUC 0.9313  (145s)
+[cv] adult         interactions=5x            fold 1  AUC 0.9330  (121s)
+[cv] adult         interactions=5x            fold 2  AUC 0.9291  (106s)
+[cv] adult         interactions=5x            fold 3  AUC 0.9277  (108s)
+[cv] adult         interactions=5x            fold 4  AUC 0.9256  (119s)
+[cv] adult         max_interaction_bins=32    fold 0  AUC 0.9312  (120s)
+[cv] adult         max_interaction_bins=32    fold 1  AUC 0.9330  (109s)
+[cv] adult         max_leaves=3               fold 0  AUC 0.9313  (17s)
+[cv] adult         max_leaves=3               fold 1  AUC 0.9332  (18s)
+[cv] adult         max_interaction_bins=32    fold 2  AUC 0.9290  (95s)
+[cv] adult         max_leaves=3               fold 2  AUC 0.9295  (15s)
+[cv] adult         max_leaves=3               fold 3  AUC 0.9277  (16s)
+[cv] adult         max_interaction_bins=32    fold 3  AUC 0.9276  (102s)
+[cv] adult         max_leaves=3               fold 4  AUC 0.9257  (18s)
+[cv] adult         max_interaction_bins=32    fold 4  AUC 0.9255  (115s)
+[cv] adult         learning_rate=0.03         fold 2  AUC 0.9292  (54s)
+[cv] adult         learning_rate=0.03         fold 0  AUC 0.9310  (72s)
+[cv] adult         learning_rate=0.03         fold 1  AUC 0.9328  (61s)
+[cv] adult         learning_rate=0.03         fold 3  AUC 0.9277  (59s)
+[cv] adult         learning_rate=0.03         fold 4  AUC 0.9255  (70s)
+[cv] adult         msl=50 + interactions=5x   fold 1  AUC 0.9326  (123s)
+[cv] adult         msl=50 + interactions=5x   fold 2  AUC 0.9287  (97s)
+[cv] adult         msl=50 + interactions=5x   fold 0  AUC 0.9311  (136s)
+[cv] adult         msl=50 + interactions=5x   fold 3  AUC 0.9271  (90s)
+[cv] adult         msl=50 + interactions=5x   fold 4  AUC 0.9253  (86s)
+                          mean_auc  std_auc mean_fit_sec gain_vs_default
+config                                                                  
+max_leaves=3              0.929484   0.0029    16.902052        0.000374
+interactions=5x           0.929328   0.0029   119.807452        0.000218
+learning_rate=0.03         0.92926   0.0028    63.300106         0.00015
+max_interaction_bins=32   0.929232   0.0029   107.985276        0.000123
+min_samples_leaf=20       0.929128   0.0028   113.134378        0.000019
+default                    0.92911   0.0029   132.462211             0.0
+msl=50 + interactions=5x   0.92898   0.0030   106.421695        -0.00013
+min_samples_leaf=50       0.928855   0.0030   122.163412       -0.000254
+[final] adult: max_leaves=3  test AUC 0.9313  F1 0.7173  (31s)
+
+===== hotel_full: 69780 rows, 26 features, 40 CV fits to run =====
+[cv] hotel_full    default                    fold 1  AUC 0.9003  (144s)
+[cv] hotel_full    default                    fold 2  AUC 0.9028  (150s)
+[cv] hotel_full    default                    fold 3  AUC 0.8966  (150s)
+[cv] hotel_full    default                    fold 0  AUC 0.9010  (150s)
+[cv] hotel_full    default                    fold 4  AUC 0.9021  (105s)
+[cv] hotel_full    min_samples_leaf=20        fold 0  AUC 0.9005  (131s)
+[cv] hotel_full    min_samples_leaf=20        fold 1  AUC 0.9004  (131s)
+[cv] hotel_full    min_samples_leaf=20        fold 2  AUC 0.9027  (150s)
+[cv] hotel_full    min_samples_leaf=20        fold 3  AUC 0.8967  (134s)
+[cv] hotel_full    min_samples_leaf=20        fold 4  AUC 0.9024  (120s)
+[cv] hotel_full    min_samples_leaf=50        fold 1  AUC 0.9003  (113s)
+[cv] hotel_full    min_samples_leaf=50        fold 0  AUC 0.9005  (144s)
+[cv] hotel_full    min_samples_leaf=50        fold 2  AUC 0.9021  (163s)
+[cv] hotel_full    min_samples_leaf=50        fold 3  AUC 0.8965  (148s)
+[cv] hotel_full    min_samples_leaf=50        fold 4  AUC 0.9025  (167s)
+[cv] hotel_full    interactions=5x            fold 0  AUC 0.9013  (159s)
+[cv] hotel_full    interactions=5x            fold 1  AUC 0.9009  (144s)
+[cv] hotel_full    interactions=5x            fold 2  AUC 0.9035  (156s)
+[cv] hotel_full    interactions=5x            fold 3  AUC 0.8974  (155s)
+[cv] hotel_full    interactions=5x            fold 4  AUC 0.9030  (157s)
+[cv] hotel_full    max_interaction_bins=32    fold 0  AUC 0.9008  (119s)
+[cv] hotel_full    max_interaction_bins=32    fold 1  AUC 0.9002  (122s)
+[cv] hotel_full    max_interaction_bins=32    fold 3  AUC 0.8967  (120s)
+[cv] hotel_full    max_interaction_bins=32    fold 2  AUC 0.9028  (136s)
+[cv] hotel_full    max_leaves=3               fold 0  AUC 0.9009  (64s)
+[cv] hotel_full    max_interaction_bins=32    fold 4  AUC 0.9016  (111s)
+[cv] hotel_full    max_leaves=3               fold 1  AUC 0.9002  (72s)
+[cv] hotel_full    max_leaves=3               fold 2  AUC 0.9024  (74s)
+[cv] hotel_full    max_leaves=3               fold 3  AUC 0.8971  (63s)
+[cv] hotel_full    max_leaves=3               fold 4  AUC 0.9023  (53s)
+[cv] hotel_full    learning_rate=0.03         fold 0  AUC 0.9007  (75s)
+[cv] hotel_full    learning_rate=0.03         fold 1  AUC 0.9002  (72s)
+[cv] hotel_full    learning_rate=0.03         fold 2  AUC 0.9027  (70s)
+[cv] hotel_full    learning_rate=0.03         fold 3  AUC 0.8966  (69s)
+[cv] hotel_full    learning_rate=0.03         fold 4  AUC 0.9020  (57s)
+[cv] hotel_full    msl=50 + interactions=5x   fold 1  AUC 0.9012  (132s)
+[cv] hotel_full    msl=50 + interactions=5x   fold 0  AUC 0.9015  (137s)
+[cv] hotel_full    msl=50 + interactions=5x   fold 3  AUC 0.8972  (113s)
+[cv] hotel_full    msl=50 + interactions=5x   fold 2  AUC 0.9029  (146s)
+[cv] hotel_full    msl=50 + interactions=5x   fold 4  AUC 0.9033  (96s)
+                          mean_auc  std_auc mean_fit_sec gain_vs_default
+config                                                                  
+interactions=5x           0.901216   0.0024   154.044655        0.000663
+msl=50 + interactions=5x  0.901208   0.0024   124.744601        0.000655
+max_leaves=3              0.900569   0.0022    65.062397        0.000016
+default                   0.900553   0.0024   139.973008             0.0
+min_samples_leaf=20       0.900527   0.0024   133.216659       -0.000026
+learning_rate=0.03        0.900434   0.0024    68.787074       -0.000119
+max_interaction_bins=32   0.900399   0.0023   121.724329       -0.000154
+min_samples_leaf=50       0.900374   0.0024   146.736897       -0.000179
+[final] hotel_full: interactions=5x  test AUC 0.9060  F1 0.6931  (158s)
+
+===== hotel_noleak: 69780 rows, 22 features, 40 CV fits to run =====
+[cv] hotel_noleak  default                    fold 0  AUC 0.8223  (81s)
+[cv] hotel_noleak  default                    fold 3  AUC 0.8208  (81s)
+[cv] hotel_noleak  default                    fold 1  AUC 0.8242  (102s)
+[cv] hotel_noleak  default                    fold 2  AUC 0.8294  (102s)
+[cv] hotel_noleak  default                    fold 4  AUC 0.8258  (68s)
+[cv] hotel_noleak  min_samples_leaf=20        fold 0  AUC 0.8225  (76s)
+[cv] hotel_noleak  min_samples_leaf=20        fold 1  AUC 0.8244  (103s)
+[cv] hotel_noleak  min_samples_leaf=20        fold 2  AUC 0.8287  (125s)
+[cv] hotel_noleak  min_samples_leaf=20        fold 4  AUC 0.8263  (87s)
+[cv] hotel_noleak  min_samples_leaf=20        fold 3  AUC 0.8217  (109s)
+[cv] hotel_noleak  min_samples_leaf=50        fold 0  AUC 0.8221  (75s)
+[cv] hotel_noleak  min_samples_leaf=50        fold 1  AUC 0.8251  (143s)
+[cv] hotel_noleak  min_samples_leaf=50        fold 3  AUC 0.8218  (115s)
+[cv] hotel_noleak  min_samples_leaf=50        fold 2  AUC 0.8287  (140s)
+[cv] hotel_noleak  min_samples_leaf=50        fold 4  AUC 0.8262  (106s)
+[cv] hotel_noleak  interactions=5x            fold 0  AUC 0.8230  (100s)
+[cv] hotel_noleak  interactions=5x            fold 3  AUC 0.8220  (93s)
+[cv] hotel_noleak  interactions=5x            fold 1  AUC 0.8260  (130s)
+[cv] hotel_noleak  interactions=5x            fold 2  AUC 0.8296  (128s)
+[cv] hotel_noleak  interactions=5x            fold 4  AUC 0.8272  (88s)
+[cv] hotel_noleak  max_interaction_bins=32    fold 0  AUC 0.8219  (93s)
+[cv] hotel_noleak  max_interaction_bins=32    fold 1  AUC 0.8250  (125s)
+[cv] hotel_noleak  max_interaction_bins=32    fold 2  AUC 0.8287  (119s)
+[cv] hotel_noleak  max_interaction_bins=32    fold 3  AUC 0.8211  (90s)
+[cv] hotel_noleak  max_interaction_bins=32    fold 4  AUC 0.8250  (86s)
+[cv] hotel_noleak  max_leaves=3               fold 0  AUC 0.8216  (56s)
+[cv] hotel_noleak  max_leaves=3               fold 1  AUC 0.8243  (82s)
+[cv] hotel_noleak  max_leaves=3               fold 2  AUC 0.8296  (85s)
+[cv] hotel_noleak  max_leaves=3               fold 3  AUC 0.8226  (118s)
+[cv] hotel_noleak  max_leaves=3               fold 4  AUC 0.8263  (101s)
+[cv] hotel_noleak  learning_rate=0.03         fold 0  AUC 0.8221  (156s)
+[cv] hotel_noleak  learning_rate=0.03         fold 3  AUC 0.8209  (148s)
+[cv] hotel_noleak  learning_rate=0.03         fold 1  AUC 0.8241  (210s)
+[cv] hotel_noleak  learning_rate=0.03         fold 2  AUC 0.8290  (215s)
+[cv] hotel_noleak  learning_rate=0.03         fold 4  AUC 0.8255  (158s)
+[cv] hotel_noleak  msl=50 + interactions=5x   fold 0  AUC 0.8225  (248s)
+[cv] hotel_noleak  msl=50 + interactions=5x   fold 3  AUC 0.8228  (273s)
+[cv] hotel_noleak  msl=50 + interactions=5x   fold 1  AUC 0.8262  (456s)
+[cv] hotel_noleak  msl=50 + interactions=5x   fold 2  AUC 0.8298  (425s)
+[cv] hotel_noleak  msl=50 + interactions=5x   fold 4  AUC 0.8277  (265s)
+                          mean_auc  std_auc mean_fit_sec gain_vs_default
+config                                                                  
+msl=50 + interactions=5x  0.825814   0.0031    333.35599        0.001305
+interactions=5x           0.825566   0.0031   107.541149        0.001057
+max_leaves=3              0.824877   0.0032    88.422084        0.000368
+min_samples_leaf=50       0.824769   0.0029   115.865528         0.00026
+min_samples_leaf=20       0.824716   0.0028   100.097137        0.000207
+default                   0.824509   0.0033    86.749199             0.0
+max_interaction_bins=32    0.82432   0.0030   102.713414       -0.000189
+learning_rate=0.03        0.824316   0.0032   177.474822       -0.000193
+[final] hotel_noleak: msl=50 + interactions=5x  test AUC 0.8303  F1 0.5875  (391s)
+
+     dataset              best_config  cv_auc_best  cv_auc_default  test_auc_tuned  test_f1_tuned  test_acc_tuned  test_auc_default  test_f1_default  test_auc_gain  final_fit_sec  dataset_minutes
+       adult             max_leaves=3       0.9295          0.9291          0.9313         0.7173          0.8773            0.9312           0.7145         0.0001        31.4727          17.7161
+  hotel_full          interactions=5x       0.9012          0.9006          0.9060         0.6931          0.8401            0.9055           0.6907         0.0005       157.8322          23.5160
+hotel_noleak msl=50 + interactions=5x       0.8258          0.8245          0.8303         0.5875          0.8076            0.8298           0.5856         0.0005       391.2343          30.6582
+
+Total time: 71.9 min

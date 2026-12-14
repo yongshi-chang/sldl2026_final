@@ -1,0 +1,2 @@
+config,params,test_auc,test_f1,test_accuracy,fit_sec,n_terms
+default,{},0.9312478336481198,0.7144541381749587,0.8760364418057119,147.74560713768005,48

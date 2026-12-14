@@ -1,0 +1,27 @@
+{
+  "adult": {
+    "config": "max_leaves=3",
+    "params": {
+      "max_leaves": 3
+    },
+    "cv_auc": 0.9294836137085694,
+    "cv_gain_vs_default": 0.0003739664645463492
+  },
+  "hotel_full": {
+    "config": "interactions=5x",
+    "params": {
+      "interactions": "5x"
+    },
+    "cv_auc": 0.9012158896646818,
+    "cv_gain_vs_default": 0.0006629185969684315
+  },
+  "hotel_noleak": {
+    "config": "msl=50 + interactions=5x",
+    "params": {
+      "min_samples_leaf": 50,
+      "interactions": "5x"
+    },
+    "cv_auc": 0.8258138456600971,
+    "cv_gain_vs_default": 0.0013049966531679669
+  }
+}
