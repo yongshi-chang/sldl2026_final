@@ -1,0 +1,88 @@
+{
+  "hotel_full": {
+    "logreg": {
+      "params": {
+        "alpha": 0.08260808399079603
+      },
+      "score": 0.849402522451807,
+      "method": "5-fold CV AUC, 20 draws"
+    },
+    "tree": {
+      "params": {
+        "criterion": "entropy",
+        "max_depth": 20,
+        "min_samples_leaf": 44
+      },
+      "score": 0.8791214287890247,
+      "method": "5-fold CV AUC, 40 draws"
+    },
+    "xgb": {
+      "params": {
+        "colsample_bytree": 0.6579579488364892,
+        "learning_rate": 0.052842222499425995,
+        "max_depth": 10,
+        "min_child_weight": 5.239990423505207,
+        "n_estimators": 346,
+        "reg_lambda": 2.2093834415066285,
+        "subsample": 0.9046478461314871
+      },
+      "score": 0.9092883476193785,
+      "method": "SHAP team: 5-fold CV AUC, 30 draws"
+    },
+    "ebm": {
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaves": 2,
+        "min_samples_leaf": 20,
+        "smoothing_rounds": 200,
+        "interactions": "5x",
+        "max_bins": 256
+      },
+      "score": 0.9006696486886101,
+      "method": "20% holdout AUC, default + 9 random draws"
+    }
+  },
+  "hotel_noleak": {
+    "logreg": {
+      "params": {
+        "alpha": 0.08260808399079603
+      },
+      "score": 0.7834791791338838,
+      "method": "5-fold CV AUC, 20 draws"
+    },
+    "tree": {
+      "params": {
+        "criterion": "entropy",
+        "max_depth": 14,
+        "min_samples_leaf": 89
+      },
+      "score": 0.8055005754533638,
+      "method": "5-fold CV AUC, 40 draws"
+    },
+    "xgb": {
+      "params": {
+        "colsample_bytree": 0.6579579488364892,
+        "learning_rate": 0.052842222499425995,
+        "max_depth": 10,
+        "min_child_weight": 5.239990423505207,
+        "n_estimators": 346,
+        "reg_lambda": 2.2093834415066285,
+        "subsample": 0.9046478461314871
+      },
+      "score": 0.836398609162571,
+      "method": "SHAP team: 5-fold CV AUC, 30 draws"
+    },
+    "ebm": {
+      "params": {
+        "learning_rate": 0.005,
+        "max_leaves": 3,
+        "min_samples_leaf": 2,
+        "smoothing_rounds": 200,
+        "interactions": "5x",
+        "max_bins": 1024
+      },
+      "score": 0.8249336483601818,
+      "method": "20% holdout AUC, default + 9 random draws"
+    }
+  }
+}

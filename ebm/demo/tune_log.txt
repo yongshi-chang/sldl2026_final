@@ -1,0 +1,29 @@
+===== hotel_full =====
+  Logistic Regression  CV AUC 0.8494  {'alpha': 0.08260808399079603}  (13 s)
+  Decision Tree        CV AUC 0.8791  {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 44}  (17 s)
+    EBM  1/10  val AUC 0.8995  (127 s)  {'learning_rate': 0.015, 'max_leaves': 2, 'min_samples_leaf': 4, 'smoothing_rounds': 75, 'interactions': '3x', 'max_bins': 1024}
+    EBM  2/10  val AUC 0.8998  (176 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 2, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.01, 'interactions': '3x'}
+    EBM  3/10  val AUC 0.9001  (95 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 10, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  4/10  val AUC 0.9007  (82 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 20, 'max_leaves': 2, 'max_bins': 256, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  5/10  val AUC 0.9007  (191 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 2, 'max_leaves': 3, 'max_bins': 1024, 'learning_rate': 0.005, 'interactions': '5x'}
+    EBM  6/10  val AUC 0.9006  (56 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 4, 'max_leaves': 3, 'max_bins': 256, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  7/10  val AUC 0.8994  (101 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.03, 'interactions': '3x'}
+    EBM  8/10  val AUC 0.9001  (347 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.005, 'interactions': '5x'}
+    EBM  9/10  val AUC 0.9006  (89 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 4, 'max_leaves': 3, 'max_bins': 1024, 'learning_rate': 0.015, 'interactions': '5x'}
+    EBM 10/10  val AUC 0.8995  (201 s)  {'smoothing_rounds': 500, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.01, 'interactions': '3x'}
+  EBM                  val AUC 0.9007  {'learning_rate': 0.03, 'max_leaves': 2, 'min_samples_leaf': 20, 'smoothing_rounds': 200, 'interactions': '5x', 'max_bins': 256}
+===== hotel_noleak =====
+  Logistic Regression  CV AUC 0.7835  {'alpha': 0.08260808399079603}  (12 s)
+  Decision Tree        CV AUC 0.8055  {'criterion': 'entropy', 'max_depth': 14, 'min_samples_leaf': 89}  (15 s)
+    EBM  1/10  val AUC 0.8231  (121 s)  {'learning_rate': 0.015, 'max_leaves': 2, 'min_samples_leaf': 4, 'smoothing_rounds': 75, 'interactions': '3x', 'max_bins': 1024}
+    EBM  2/10  val AUC 0.8231  (131 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 2, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.01, 'interactions': '3x'}
+    EBM  3/10  val AUC 0.8236  (78 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 10, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  4/10  val AUC 0.8237  (87 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 20, 'max_leaves': 2, 'max_bins': 256, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  5/10  val AUC 0.8249  (135 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 2, 'max_leaves': 3, 'max_bins': 1024, 'learning_rate': 0.005, 'interactions': '5x'}
+    EBM  6/10  val AUC 0.8245  (38 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 4, 'max_leaves': 3, 'max_bins': 256, 'learning_rate': 0.03, 'interactions': '5x'}
+    EBM  7/10  val AUC 0.8231  (74 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.03, 'interactions': '3x'}
+    EBM  8/10  val AUC 0.8240  (244 s)  {'smoothing_rounds': 200, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.005, 'interactions': '5x'}
+    EBM  9/10  val AUC 0.8247  (55 s)  {'smoothing_rounds': 75, 'min_samples_leaf': 4, 'max_leaves': 3, 'max_bins': 1024, 'learning_rate': 0.015, 'interactions': '5x'}
+    EBM 10/10  val AUC 0.8233  (148 s)  {'smoothing_rounds': 500, 'min_samples_leaf': 4, 'max_leaves': 2, 'max_bins': 1024, 'learning_rate': 0.01, 'interactions': '3x'}
+  EBM                  val AUC 0.8249  {'learning_rate': 0.005, 'max_leaves': 3, 'min_samples_leaf': 2, 'smoothing_rounds': 200, 'interactions': '5x', 'max_bins': 1024}
+已寫入 /Users/licha/Library/Mobile Documents/com~apple~CloudDocs/NTUOneDrive/115-1/統計學習與深度學習/final project/sldl2026_final/ebm/demo/tuned_params.json
