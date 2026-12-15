@@ -1,0 +1,4 @@
+dataset,config,train_sec,test_auc,test_f1,test_acc
+adult,max_leaves=3,59.9,0.9313,0.7173,0.8773
+hotel_full,interactions=5x,324.3,0.906,0.6931,0.8401
+hotel_noleak,msl=50 + interactions=5x,109.3,0.8303,0.5875,0.8076

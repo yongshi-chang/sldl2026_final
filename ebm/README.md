@@ -1,4 +1,4 @@
-# EBM（Explainable Boosting Machine）
+﻿# EBM（Explainable Boosting Machine）
 
 ## 環境
 
@@ -36,6 +36,8 @@ ebm = pickle.load(open("ebm/outputs/adult/ebm_adult.pkl", "rb"))
 | `tune_adult.py` | 早期只針對 Adult 的單參數實驗，用來挑出 `tune_all.py` 要試的設定 |
 | `outputs/tuning_all/` | 調參結果：每個 fold 的 AUC、平均、最佳參數、測試集成績 |
 | `outputs/tuning/` | `tune_adult.py` 的結果 |
+| `train_tuned.py` | 用最佳參數重訓三個模型並存檔 |
+| `outputs/tuned/` | 調參後的三個模型（`.pkl`）與測試集成績 |
 
 ## 結果（測試集，threshold = 0.5）
 
@@ -49,7 +51,7 @@ ebm = pickle.load(open("ebm/outputs/adult/ebm_adult.pkl", "rb"))
 
 ## 調參
 
-**結論：調參幾乎沒有幫助，EBM 的預設參數就夠好。** 上面的模型和圖都維持用預設參數。
+**結論：調參幾乎沒有幫助，EBM 的預設參數就夠好。** 上面 `outputs/adult` 等資料夾的模型和圖是預設參數；調參後的模型另外存在 `outputs/tuned/`，簡報用的是調參後的版本。
 
 ### 做法
 
@@ -68,11 +70,13 @@ ebm = pickle.load(open("ebm/outputs/adult/ebm_adult.pkl", "rb"))
 
 - 測試集 AUC 只進步 0.0001–0.0005。
 - 交叉驗證的進步（0.0004–0.0013）比 5 個 fold 之間的標準差（約 0.003）還小，分不出是真的變好還是運氣。
-- 整個調參約 72 分鐘。調參後的模型沒有存檔，只存了成績和最佳參數（`outputs/tuning_all/best_params.json`）。
+- 整個調參約 72 分鐘。最佳參數存在 `outputs/tuning_all/best_params.json`。
+- `train_tuned.py` 用這組最佳參數重訓三個模型，存成 `outputs/tuned/ebm_*_tuned.pkl`，測試集成績與上表相同。
 
 ### 重跑
 
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-py ebm/tune_all.py   # 約 70 分鐘；中斷後重跑會從已完成的 fold 接著跑
+py ebm/tune_all.py      # 約 70 分鐘；中斷後重跑會從已完成的 fold 接著跑
+py ebm/train_tuned.py   # 約 10 分鐘；用最佳參數重訓並存檔
 ```
