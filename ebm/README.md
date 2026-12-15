@@ -1,4 +1,4 @@
-﻿# EBM（Explainable Boosting Machine）
+# EBM（Explainable Boosting Machine）
 
 ## 環境
 
